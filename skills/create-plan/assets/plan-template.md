@@ -31,7 +31,7 @@ If there are no decisions and no exceptions, write "None".
 
 ## Phase 1: <Name>
 
-Level: <0 to 3> · Reason: <one line>
+Level: <1 to 3> · Reason: <one line>
 
 ### Changes
 

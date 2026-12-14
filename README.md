@@ -9,7 +9,7 @@ This is my personal setup. You can use it, but I do not give support.
 | Skill | What it does | Start |
 | --- | --- | --- |
 | `create-plan` | Checks the task against the code and writes a phased implementation plan. Writes no code. | `/create-plan <task>` (Claude Code, Cursor) or `$create-plan <task>` (Codex), only on request |
-| `implement` | Implements a plan phase by phase, with tests first, checks, a review and one commit for each phase. | `/implement <plan>` (Claude Code, Cursor) or `$implement <plan>` (Codex), only on request |
+| `implement` | Implements a plan phase by phase, with tests first, checks, a review and one commit for each phase. Reviews the full branch against the plan at the end. | `/implement <plan>` (Claude Code, Cursor) or `$implement <plan>` (Codex), only on request |
 | `learn` | Turns review feedback into a rule. Writes it to `coding-principles`, `ui-principles` or the project instructions, or proposes a lint rule or hook. | `/learn <feedback>` (Claude Code, Cursor) or `$learn <feedback>` (Codex), only on request |
 | `coding-principles` | Coding principles as if-then rules. Other skills read them when they plan, implement or review. | The agent loads it when it plans, writes or reviews code |
 | `ui-principles` | UI principles as if-then rules for feedback, layout, states, accessibility and motion. A design system of the project has priority. | The agent loads it when it plans, builds or reviews a UI |
@@ -109,15 +109,19 @@ You can also describe the task in the conversation first. Then run `/create-plan
 
 | Level | What `implement` does |
 | --- | --- |
-| 0 | Stops after the phase. Commits after your approval. |
-| 1 | Like level 0, but first runs the checks and a review against the plan. This is the default. |
-| 2 | Commits the phase and continues. Stops before a phase with level 0 or 1. |
-| 3 | Implements and commits all phases. You review at the end. |
+| 1 | Stops after the phase. Commits after your approval. This is the default. |
+| 2 | Commits the phase and continues. Stops before a phase with level 1. |
+| 3 | Implements and commits all phases. Stops only after a phase with level 1. You review at the end. |
 
-Migrations, authentication, public APIs and payments always get level 0.
+At each level, `implement` runs the checks and a review against the plan.
+Migrations, authentication, public APIs and payments always get level 1.
+Older plans can contain level 0. `implement` uses level 1 for these phases.
 `implement` can lower a level, for example when a check fails. Only you can raise a level.
 To set a maximum for a project, write it into the `CLAUDE.md` or `AGENTS.md` of the project, for example "Maximum autonomy level: 1".
-To change the levels for one run, say it at the start, for example `/implement <plan>, all phases level 0`.
+To change the levels for one run, say it at the start, for example `/implement <plan>, all phases level 1`.
+
+After the last phase, a subagent reviews the full branch against the goal, the behavior and the decisions of the plan.
+This review does not look for bugs. For bugs, run `/code-review` in Claude Code or `/review` in Codex.
 
 `implement` commits only on a feature branch. It never pushes, amends, rebases or resets.
 

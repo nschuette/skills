@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Implements a plan from create-plan phase by phase. Writes tests first, runs the checks and a review, commits and reports each phase. Use only when the user runs /implement.
+description: Implements a plan from create-plan phase by phase. Writes tests first, runs the checks and a review, commits and reports each phase. Reviews the full branch at the end. Use only when the user runs /implement.
 disable-model-invocation: true
 argument-hint: "[path of the plan]"
 allowed-tools:
@@ -33,8 +33,9 @@ If there is no plan, stop. Tell the user to run `/create-plan` first.
    If the plan changes a UI and the skill `ui-principles` is available, load it too.
 4. Read the section "Progress". Start with the first phase that has open items. Reason: a new session continues where the last session stopped.
 5. Run `git status --short`. If there are changes that are not from this plan, stop and ask the user.
-6. If the user sets a level in the message, use it for the phases that the user names. Example: "all phases level 0".
-7. Tell the user the start phase and the level of each open phase in one short message. Do not wait.
+6. If a phase has level 0, use level 1. Reason: level 0 no longer exists. Older plans can contain it.
+7. If the user sets a level in the message, use it for the phases that the user names. Example: "all phases level 1".
+8. Tell the user the start phase and the level of each open phase in one short message. Do not wait.
 
 ## Step 2: Implement the phase
 
@@ -49,7 +50,7 @@ If there is no plan, stop. Tell the user to run `/create-plan` first.
 
 ## Step 3: Review the phase
 
-If the level is 0, skip this step.
+Do this step at each level.
 
 1. Start a review subagent with the prompt in `references/review.md`. Give it the path of the plan and the phase.
 2. If no subagent tool is available, do the review yourself with the same prompt.
@@ -58,7 +59,7 @@ If the level is 0, skip this step.
 
 ## Step 4: Lower the level if necessary
 
-Use level 0 for the current phase in these cases:
+Use level 1 for the current phase in these cases:
 
 - A check still fails.
 - The code does not match the plan.
@@ -71,10 +72,10 @@ Never raise a level. Only the user can raise it.
 
 1. Update the section "Progress" in the plan. Use the format of `assets/progress.md`.
 2. Write the phase report with `assets/phase-report.md`.
-3. If the level is 0 or 1, show the report and stop. Wait for the approval of the user.
+3. If the level is 1, show the report and stop. Wait for the approval of the user.
    After the approval, commit the phase. Then continue with the next phase.
 4. If the level is 2 or 3, commit the phase. Show the report and continue with the next phase.
-5. If the level of the next phase is 0 or 1 and the current level is 2, stop after the commit. Reason: the user must see the work before a risky phase.
+5. If the current level is 2 and the next phase has level 1, stop after the commit. Reason: the user must see the work before a risky phase.
 
 Rules for commits:
 
@@ -82,13 +83,22 @@ Rules for commits:
 - Use the commit format of the project instructions.
 - Do not push, amend, rebase or reset. Reason: the user can then review and revert each phase locally.
 
-## Step 6: Finish
+## Step 6: Review the branch
 
-After the last phase:
+After the commit of the last phase:
+
+1. Start a review subagent with the prompt in `references/final-review.md`. Give it the path of the plan.
+2. If no subagent tool is available, do the review yourself with the same prompt.
+3. Do not fix the findings. Reason: the phases are committed, and the user decides about each fix.
+
+## Step 7: Finish
 
 1. Set the section "Progress" to done.
 2. Give a summary: one line for each phase with the commit hash, then all deviations and open points.
-3. Tell the user to review the commits and to push when the review is done.
+3. Show the findings of step 6. If there are no findings, write "No findings".
+4. Tell the user to run a bug review of the branch, for example `/code-review` in Claude Code or `/review` in Codex.
+   Reason: the review of step 6 compares the branch with the plan. It does not look for bugs.
+5. Tell the user to review the commits and to push when the review is done.
 
 ## Guidelines
 

@@ -5,7 +5,7 @@ Status: <in progress or done> · Last update: <YYYY-MM-DD>
 | Phase | Status | Level | Commit |
 |---|---|---|---|
 | 1 | done | 1 | `<short hash>` |
-| 2 | waiting for approval | 0 | |
+| 2 | waiting for approval | 1 | |
 
 Deviations:
 
