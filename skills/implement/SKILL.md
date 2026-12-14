@@ -30,6 +30,7 @@ If there is no plan, stop. Tell the user to run `/create-plan` first.
    If the line `Branch:` in the plan names another branch than the current branch, stop. Tell the user both branches.
    Reason: the plan describes the code of its branch.
    If the skill `coding-principles` is available, load it. Follow its rules in each phase.
+   If the plan changes a UI and the skill `ui-principles` is available, load it too.
 4. Read the section "Progress". Start with the first phase that has open items. Reason: a new session continues where the last session stopped.
 5. Run `git status --short`. If there are changes that are not from this plan, stop and ask the user.
 6. If the user sets a level in the message, use it for the phases that the user names. Example: "all phases level 0".

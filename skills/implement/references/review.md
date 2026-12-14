@@ -18,6 +18,7 @@ Check these points:
 5. Bypasses: if the phase adds a restriction, it applies on each path to the same data.
 6. Decisions: the code follows the section "Decisions".
 7. Principles: if the skill `coding-principles` is available, load it. The code follows its rules.
+   If the phase changes a UI and the skill `ui-principles` is available, load it. The UI follows its rules.
    An exception in the section "Decisions" is not a finding.
 
 Report each finding in one line: `path:line`, the problem, and if the plan covers the fix.

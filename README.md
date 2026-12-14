@@ -10,8 +10,9 @@ This is my personal setup. You can use it, but I do not give support.
 | --- | --- | --- |
 | `create-plan` | Checks the task against the code and writes a phased implementation plan. Writes no code. | `/create-plan <task>` (Claude Code, Cursor) or `$create-plan <task>` (Codex), only on request |
 | `implement` | Implements a plan phase by phase, with tests first, checks, a review and one commit for each phase. | `/implement <plan>` (Claude Code, Cursor) or `$implement <plan>` (Codex), only on request |
-| `learn` | Turns review feedback into a rule. Writes it to `coding-principles` or the project instructions, or proposes a lint rule or hook. | `/learn <feedback>` (Claude Code, Cursor) or `$learn <feedback>` (Codex), only on request |
+| `learn` | Turns review feedback into a rule. Writes it to `coding-principles`, `ui-principles` or the project instructions, or proposes a lint rule or hook. | `/learn <feedback>` (Claude Code, Cursor) or `$learn <feedback>` (Codex), only on request |
 | `coding-principles` | Coding principles as if-then rules. Other skills read them when they plan, implement or review. | The agent loads it when it plans, writes or reviews code |
+| `ui-principles` | UI principles as if-then rules for feedback, layout, states, accessibility and motion. A design system of the project has priority. | The agent loads it when it plans, builds or reviews a UI |
 
 ## Install
 
@@ -169,7 +170,7 @@ Add this to `~/.claude/settings.json`:
   ```
 
 - With the plugin, `learn` asks for the path of a clone of this repository. Reason: Claude Code installs a copy of the plugin.
-  `learn` writes a rule for `coding-principles` only into the clone. Then push the change and update the plugin.
+  `learn` writes a rule for `coding-principles` or `ui-principles` only into the clone. Then push the change and update the plugin.
 - The skills tell you to run `/create-plan` or `/implement`. With the plugin, add the prefix `nschuette-skills:`.
 - `install.sh` copies the skills and does not link them. Reason: Claude Code checks a `Read` rule against the real path of a file. A rule for `~/.claude/skills/` does not match a file in a symlinked folder. See [anthropics/claude-code#106433](https://github.com/anthropics/claude-code/issues/106433).
 
