@@ -43,6 +43,7 @@ Do not change project code. Do not commit.
 7. Explore the code that the task touches. Find existing patterns that the change can follow. A pattern shows how to build the change. The task decides what the change does.
 8. If the skill `coding-principles` is available, load it. Use its rules for the design decisions of the plan.
    If the task changes a UI and the skill `ui-principles` is available, load it too.
+   If the skill `doc-principles` is available, load it too. Write the plan by its language rules.
 
 ## Step 3: Check the task
 
@@ -119,7 +120,7 @@ Read the plan again and check these points. Fix each problem in the plan.
    If a phase changes behavior, its first change adds a test for this behavior.
 7. Levels: each phase has a level and a reason. Each level follows `references/autonomy-levels.md`.
 8. Review focus: each phase names what only a human can judge. Do not list what tests or lint check.
-9. Principles: the plan follows the rules of `coding-principles`. If you loaded `ui-principles`, the plan follows its rules too.
+9. Principles: the plan follows the rules of `coding-principles`. If you loaded `ui-principles` or `doc-principles`, the plan follows their rules too.
    If a phase changes a UI view with data, its table "Behavior" names the loading, empty and error state.
    If the plan breaks a rule on purpose, add the rule and the reason to the section "Decisions".
 10. Size: the plan is shorter than the code that it describes. Replace function bodies with signatures and test names.

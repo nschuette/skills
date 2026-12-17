@@ -17,21 +17,12 @@ Personal skills for AI coding agents. It supports Claude Code, Cursor and the Co
 ## Writing rules
 
 Write all files in this repository in English.
-Follow the writing rules of ASD-STE100 (Simplified Technical English).
-Do not apply the strict STE dictionary. Technical names, commands and paths are always allowed.
+Before you write or review text in this repository, read `skills/doc-principles/SKILL.md`.
+Follow its rules. These additions apply only to this repository:
 
-1. Write instructions in the imperative: "Read the file." Not: "You should read the file."
-2. Write one instruction in each sentence.
-3. Keep instructions to 20 words or fewer. Keep descriptive sentences to 25 words or fewer.
-4. Use the active voice.
-5. Use one word for one thing. Do not use synonyms. Example: always "plan", never "spec" or "proposal".
-6. Write the condition first, then the instruction: "If the branch is the default branch, stop."
-7. Use numbered lists for steps in a sequence. Use bullet lists for items without a sequence.
-8. Do not use capital letters or other emphasis to make a rule stronger. Give the reason instead.
-9. Write only what the agent cannot find in the code or in its default behavior.
-10. Keep each `SKILL.md` short, with 200 lines or fewer. Put only the steps into `SKILL.md`.
-    Put details into `references/` and templates into `assets/`. Refer to each file in the step that needs it.
-    Reason: the agent reads a file only when it reaches the step.
+- Keep each `SKILL.md` short, with 200 lines or fewer. Put only the steps into `SKILL.md`.
+  Put details into `references/` and templates into `assets/`. Refer to each file in the step that needs it.
+  Reason: the agent reads a file only when it reaches the step.
 
 ## Skill conventions
 

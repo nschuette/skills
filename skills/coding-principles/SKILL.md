@@ -54,3 +54,4 @@ Project conventions are not in this file. They are in the `CLAUDE.md` or `AGENTS
 ## Comments
 
 - **Comments give the reason.** Write a comment only to explain why. The code shows what it does.
+- **Docblocks and longer comments.** If you write a docblock or a comment with more than one sentence, load the skill `doc-principles`.

@@ -23,7 +23,7 @@ Examples: "Write SQL as nowdoc", "Use the PR template", "Check added lines again
 - If neither exists, ask the user which file to create.
 - If the file has a section for the topic, add the rule there.
 
-## 3. coding-principles or ui-principles
+## 3. coding-principles, ui-principles or doc-principles
 
 The rule fits `coding-principles` if it is true in each project, for each language.
 Example: "If a change refactors code and changes behavior, put each part into its own commit".
@@ -31,9 +31,12 @@ Example: "If a change refactors code and changes behavior, put each part into it
 The rule fits `ui-principles` if it is about a UI and true in each project with a UI.
 Example: "If a list is empty, tell why and offer the next action".
 
+The rule fits `doc-principles` if it is about documentation and true in each project.
+Example: "If a code change makes documentation wrong, update the documentation in the same commit".
+
 Find the source file. Do not change the installed copy. Reason: `install.sh` replaces the copy.
 
-1. Read `.installed-by-skills-repo` in the installed skill folder, for example `~/.claude/skills/coding-principles/` or `~/.claude/skills/ui-principles/`.
+1. Read `.installed-by-skills-repo` in the installed skill folder, for example `~/.claude/skills/coding-principles/`.
    The file contains the path of the skills repository.
 2. The source file is `<skills repository>/skills/<skill name>/SKILL.md`.
 3. If the skill folder is in `~/.claude/plugins/cache/`, there is no marker file. Ask the user for the path of the skills repository.
@@ -43,5 +46,5 @@ Add the rule to the section that fits. Give it a short name in bold, like the ot
 
 ## Not sure
 
-If two places fit, prefer the narrower place: tool before project, project before `coding-principles` or `ui-principles`.
+If two places fit, prefer the narrower place: tool before project, project before `coding-principles`, `ui-principles` or `doc-principles`.
 Reason: a rule in the project cannot do harm in other projects.

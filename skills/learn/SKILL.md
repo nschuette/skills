@@ -1,6 +1,6 @@
 ---
 name: learn
-description: Turns review feedback into a rule and writes it to the right place. The place is coding-principles, ui-principles, the project instructions, or a proposal for lint or a hook. Use only when the user runs /learn.
+description: Turns review feedback into a rule and writes it to the right place. The place is coding-principles, ui-principles, doc-principles, the project instructions, or a proposal for lint or a hook. Use only when the user runs /learn.
 disable-model-invocation: true
 argument-hint: "[feedback]"
 allowed-tools:
@@ -9,6 +9,7 @@ allowed-tools:
   - Read(~/.claude/skills/learn/**)
   - Read(~/.claude/skills/coding-principles/**)
   - Read(~/.claude/skills/ui-principles/**)
+  - Read(~/.claude/skills/doc-principles/**)
   - Read(~/.claude/plugins/cache/nschuette/**)
 ---
 
@@ -60,7 +61,7 @@ Reason: a rule in the wrong place either applies in projects where it is wrong, 
    Reason: a new lint rule or hook can fail on existing code. The user decides when to add it.
 2. Write the rule into the target file.
 3. Do not commit. Reason: the user reviews and commits the change.
-4. If the target is `coding-principles` or `ui-principles`, tell the user to commit the change in the skills repository.
+4. If the target is `coding-principles`, `ui-principles` or `doc-principles`, tell the user to commit the change in the skills repository.
    Then tell the user to run its `install.sh`.
    If the skill folder is in `~/.claude/plugins/cache/`, tell the user to push the change and update the plugin instead of `install.sh`.
 
