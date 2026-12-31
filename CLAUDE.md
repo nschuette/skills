@@ -1,6 +1,6 @@
 # Skills
 
-Personal skills for AI coding agents. It supports Claude Code, Cursor and the Codex app.
+Personal skills for AI coding agents. It supports Claude Code and the Codex app.
 
 ## Layout
 
@@ -27,7 +27,7 @@ Follow its rules. These additions apply only to this repository:
 ## Skill conventions
 
 - Frontmatter: `name` is the folder name. `description` tells the agent what the skill does and when to use it.
-- `disable-model-invocation` works in Claude Code and Cursor. `argument-hint` works only in Claude Code. Neither field is part of the Agent Skills specification.
+- Of the supported agents, only Claude Code uses `disable-model-invocation` and `argument-hint`. Neither field is part of the Agent Skills specification.
 - In `SKILL.md`, refer to other files with a path relative to the skill folder, for example `references/api.md`.
 - If a skill starts a workflow or writes files, set `disable-model-invocation: true` and add `agents/openai.yaml` with `allow_implicit_invocation: false`. Then the skill runs only when the user starts it.
 - Write `$ARGUMENTS` only once, and only in a line that also makes sense without substitution. Reason: only Claude Code replaces it.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copies each skill folder of this repository into two skill folders:
-# - ~/.claude/skills: read by Claude Code and Cursor.
-# - ~/.agents/skills: read by the Codex app and Cursor.
+# - ~/.claude/skills: read by Claude Code.
+# - ~/.agents/skills: read by the Codex app.
 # The script copies the folders and does not link them.
 # Reason: Claude Code checks a Read rule against the real path, so it blocks reads in a symlinked skill folder.
 # After a change in the repository, run the script again.
