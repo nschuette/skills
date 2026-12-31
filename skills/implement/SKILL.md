@@ -127,6 +127,7 @@ Otherwise do this after step 6:
 5. Tell the user to run a bug review of the branch, for example `/code-review` in Claude Code or `/review` in Codex.
    Reason: the reviews of this skill compare the code with the plan. They do not search for bugs.
 6. Tell the user to review the commits and to push when the review is done.
+   If the branch has more than one phase, tell the user that `/walkthrough` writes a reading order for the full branch.
 
 ## Guidelines
 

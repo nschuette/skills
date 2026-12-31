@@ -10,6 +10,8 @@ This is my personal setup. You can use it, but I do not give support.
 | --- | --- | --- |
 | `create-plan` | Checks the task against the code and writes a phased implementation plan. Writes no code. | `/create-plan <task>` (Claude Code) or `$create-plan <task>` (Codex), only on request |
 | `implement` | Implements a plan phase by phase, with tests first, checks, a review and a commit for each phase. Does the manual checks after the last phase and writes a test report. If the plan has more than one phase or a manual check led to a fix, reviews the full branch at the end. | `/implement <plan>` (Claude Code) or `$implement <plan>` (Codex), only on request |
+| `explain` | Explains a feature or a workflow with Mermaid diagrams, a glossary and a reading path. Writes no code. | `/explain <topic>` (Claude Code) or `$explain <topic>` (Codex), only on request |
+| `walkthrough` | Turns a branch, a commit range or a pull request into a review guide with a reading order and risks. Does not search for bugs. | `/walkthrough [diff]` (Claude Code) or `$walkthrough [diff]` (Codex), only on request |
 | `learn` | Turns review feedback into a rule. Writes it to `coding-principles`, `ui-principles`, `doc-principles` or the project instructions, or proposes a lint rule or hook. | `/learn <feedback>` (Claude Code) or `$learn <feedback>` (Codex), only on request |
 | `coding-principles` | Coding principles as if-then rules. Other skills read them when they plan, implement or review. | The agent loads it when it plans, writes or reviews code |
 | `ui-principles` | UI principles as if-then rules for feedback, layout, states, accessibility and motion. A design system of the project has priority. | The agent loads it when it plans, builds or reviews a UI |
@@ -106,6 +108,11 @@ The task can also be a text or a file:
 
 You can also describe the task in the conversation first. Then run `/create-plan` without a task.
 
+Other skills for the same workflow:
+
+- Before a task in unknown code, run `/explain <topic>`. `create-plan` reads the explanation later.
+- After `implement`, or for a pull request of a colleague, run `/walkthrough`. It shows where to start and where to look closely.
+
 ## Autonomy levels
 
 `create-plan` gives each phase a level. `implement` reads the level.
@@ -131,15 +138,18 @@ This review does not search for bugs. For bugs, run `/code-review` in Claude Cod
 
 ## Work files
 
-`create-plan` writes plans into the project. `implement` writes the test report next to the plan:
+`create-plan` writes plans into the project. `implement` writes the test report next to the plan.
+`explain` writes explanations. `walkthrough` writes a review guide only on request:
 
 ```
 <project root>/.agent-work/plans/<branch>/YYYY-MM-DD-<slug>.plan.md
 <project root>/.agent-work/plans/<branch>/YYYY-MM-DD-<slug>.test-report.md
+<project root>/.agent-work/explain/<slug>.explain.md
+<project root>/.agent-work/walkthrough/<slug>.walkthrough.md
 ```
 
 You can open the files in your editor next to the code.
-The skills never commit these files. `create-plan` creates `.agent-work/.gitignore` with the line `*`, so git ignores the folder.
+The skills never commit these files. Each skill creates `.agent-work/.gitignore` with the line `*`, so git ignores the folder.
 Nothing changes in the repository. You need no global gitignore.
 
 Do not run `git clean -fdx`, because it deletes ignored files and so your plans. Use `git clean -fdx -e .agent-work` instead.
@@ -181,7 +191,7 @@ Add this to `~/.claude/settings.json`:
 
 - With the plugin, `learn` asks for the path of a clone of this repository. Reason: Claude Code installs a copy of the plugin.
   `learn` writes a rule for `coding-principles`, `ui-principles` or `doc-principles` only into the clone. Then push the change and update the plugin.
-- The skills tell you to run `/create-plan` or `/implement`. With the plugin, add the prefix `nschuette-skills:`.
+- The skills tell you to run `/create-plan`, `/implement` or `/walkthrough`. With the plugin, add the prefix `nschuette-skills:`.
 - `install.sh` copies the skills and does not link them. Reason: Claude Code checks a `Read` rule against the real path of a file. A rule for `~/.claude/skills/` does not match a file in a symlinked folder. See [anthropics/claude-code#106433](https://github.com/anthropics/claude-code/issues/106433).
 
 ## Conventions
