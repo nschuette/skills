@@ -1,7 +1,7 @@
 {
   "name": "nschuette-skills",
-  "version": "2.12.0",
-  "description": "Skills to plan, implement and review code, and to turn feedback into rules.",
+  "version": "2.13.0",
+  "description": "Skills to explain, plan, implement and review code, and to turn feedback into rules.",
   "author": {
     "name": "Nicolai Schütte",
     "url": "https://github.com/nschuette"
