@@ -35,13 +35,19 @@ Do not change project code. Do not commit.
 ## Step 2: Collect context
 
 1. If the user gives a ticket key, get the ticket with a ticket tool, for example a Jira MCP server. Get the summary, the description, the acceptance criteria and the relevant comments. If no ticket tool is available, ask the user to paste the ticket text. Stop until the user does.
-2. If the plan folder contains `*.research.md` files, read them fully. Use them as the main source for the current state. Check only the facts that the plan depends on.
+2. If `<project root>/.agent-work/explain/` has an explanation of the code that the task touches, read it.
+   Check each fact against the code before the plan depends on it. Reason: the explanation describes the code at its commit.
 3. If the plan folder already contains a plan for this task, ask the user: update it or write a new one.
 4. Read all files and links that the user gave. Read them fully.
 5. List the requirements of the task before you explore the code. Keep the words that set the scope, for example "always" or "for all users". Reason: the existing code must not change what the task requires.
 6. Find the commands for tests, lint and build. Look in `CLAUDE.md`, `AGENTS.md`, `README`, `Makefile`, `package.json` and `composer.json`. If you cannot find them, ask. Do not guess.
    If the project has no automated checks, plan with manual checks.
 7. Explore the code that the task touches. Find existing patterns that the change can follow. A pattern shows how to build the change. The task decides what the change does.
+   If the task touches more than a few files, split the exploration into 2 to 5 questions to the code.
+   Give each question to a subagent with the prompt in `references/explore-prompt.md`. Start the subagents in parallel.
+   Reason: the search results then do not fill the context of the plan.
+   If no subagent tool is available, explore the code yourself.
+   Check each fact from a subagent in the code before the plan depends on it.
 8. If the skill `coding-principles` is available, load it. Use its rules for the design decisions of the plan.
    If the task changes a UI and the skill `ui-principles` is available, load it too.
    If the skill `doc-principles` is available, load it too. Write the plan by its language rules.
