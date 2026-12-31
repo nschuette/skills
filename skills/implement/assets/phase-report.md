@@ -17,12 +17,12 @@ Level: <level> · Status: <done, waiting for approval, or stopped>
 **Checks**
 
 - `<command>`: <passed or failed>
-- <agent check>: <passed or failed, with the result that you saw>
+- <manual check that the plan assigns to this phase>: <passed or failed, with the result that you saw>
 
 **Review findings**
 
 - <finding that is not fixed, or "None">
 
-**Check manually**
+**Review focus**
 
-- <check from the group "User", or a point from the review focus of the phase>
+- <point from the review focus of the phase>

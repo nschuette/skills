@@ -40,7 +40,7 @@ Do not change project code. Do not commit.
 4. Read all files and links that the user gave. Read them fully.
 5. List the requirements of the task before you explore the code. Keep the words that set the scope, for example "always" or "for all users". Reason: the existing code must not change what the task requires.
 6. Find the commands for tests, lint and build. Look in `CLAUDE.md`, `AGENTS.md`, `README`, `Makefile`, `package.json` and `composer.json`. If you cannot find them, ask. Do not guess.
-   If the project has no automated checks, plan with agent checks and user checks.
+   If the project has no automated checks, plan with manual checks.
 7. Explore the code that the task touches. Find existing patterns that the change can follow. A pattern shows how to build the change. The task decides what the change does.
 8. If the skill `coding-principles` is available, load it. Use its rules for the design decisions of the plan.
    If the task changes a UI and the skill `ui-principles` is available, load it too.
@@ -113,6 +113,7 @@ Read the plan again and check these points. Fix each problem in the plan.
 
 1. Coverage: each requirement of the task and each acceptance criterion of the ticket has a row in the table "Behavior" and a phase.
    The phase covers the full scope of the requirement. Compare the scope with the words of the task.
+   Each requirement has at least one automated test or one manual check. The column "Checked by" names it.
 2. Decisions: the section "Decisions" contains each contradiction between the task and the code, and each exception.
    Each exception has a source in the task or in a statement of the user.
    "The existing code does it" is not a source.
@@ -121,15 +122,19 @@ Read the plan again and check these points. Fix each problem in the plan.
    Examples of paths: request parameters, other endpoints, jobs, caches and aggregates.
 4. Precision: each line decides something. Replace vague lines such as "handle edge cases" or "add validation" with the exact behavior.
 5. Names: each file, function and signature has the same name in all phases.
-6. Phases: each phase follows the rules of step 6. Its success criteria contain exact commands or exact actions.
-   A check is in the group "User" only if the agent cannot do it, for example a judgment about the design or a test on a real device.
-   If the agent can call an endpoint, run a command or open a page to get the result, the check is in the group "Agent".
-7. Levels: each phase has a level and a reason. Each level follows `references/autonomy-levels.md`.
-8. Review focus: each phase names what only a human can judge. Do not list what tests or lint check.
-9. Principles: the plan follows the rules of `coding-principles`. If you loaded `ui-principles` or `doc-principles`, the plan follows their rules too.
-   If a phase changes a UI view with data, its table "Behavior" names the loading, empty and error state.
-   If the plan breaks a rule on purpose, add the rule and the reason to the section "Decisions".
-10. Size: the plan is shorter than the code that it describes. Replace function bodies with signatures and test names.
+6. Phases: each phase follows the rules of step 6. Its success criteria contain exact commands.
+7. Manual checks: the section "Manual checks" contains each check without an automated test, with an exact action and an expected result.
+   - If an automated test can check the behavior with little work, plan the test instead.
+   - `implement` does the manual checks once, after the commit of the last phase. Assign a check to an earlier phase only in two cases:
+     the check is not possible at the end, or later phases depend on the result and no automated test covers it.
+   - Mark a check with "user" only if the agent cannot do it, for example a judgment about the design or a test on a real device.
+     The agent can send requests, run commands and use a page in a browser.
+8. Levels: each phase has a level and a reason. Each level follows `references/autonomy-levels.md`.
+9. Review focus: each phase names what only a human can judge. Do not list what tests or lint check.
+10. Principles: the plan follows the rules of `coding-principles`. If you loaded `ui-principles` or `doc-principles`, the plan follows their rules too.
+    If a phase changes a UI view with data, its table "Behavior" names the loading, empty and error state.
+    If the plan breaks a rule on purpose, add the rule and the reason to the section "Decisions".
+11. Size: the plan is shorter than the code that it describes. Replace function bodies with signatures and test names.
     The part before the first phase has 40 lines or fewer. Reason: the user reads this part to approve the plan.
     Each phase has 7 changes or fewer. If a phase has more, merge related changes or split the phase.
 

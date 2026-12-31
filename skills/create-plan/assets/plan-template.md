@@ -9,9 +9,9 @@ Ticket: <ticket key or link, or "none">
 
 ## Behavior
 
-| Requirement | Now | After | Phase |
-|---|---|---|---|
-| <words of the task> | <behavior now> | <behavior after> | 1 |
+| ID | Requirement | Now | After | Phase | Checked by |
+|---|---|---|---|---|---|
+| R1 | <words of the task> | <behavior now> | <behavior after> | 1 | <test, manual, or test and manual> |
 
 ## Approach
 
@@ -46,23 +46,21 @@ Level: <1 to 3> · Reason: <one line>
 
 ### Success criteria
 
-Automated:
-
 - [ ] `<exact command>`
 
-Agent:
-
-- [ ] <exact action, for example a request to an endpoint>: <expected result>
-
-User:
-
-- [ ] <what only the user can check, with the reason>
-
-If a group has no checks, write "None".
+If the phase has no automated check, write "None".
 
 ## Phase 2: <Name>
 
 ...
+
+## Manual checks
+
+- R1: <exact action, for example a request to an endpoint or steps on a page>. Expected: <result>.
+- R2, in phase 1: <exact action>. Expected: <result>. Reason: <why the check cannot wait until the end>.
+- R3, user: <exact action>. Expected: <result>. Reason: <why the agent cannot do it>.
+
+If there are no manual checks, write "None".
 
 ## Current state
 

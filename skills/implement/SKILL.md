@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Implements a plan from create-plan phase by phase. Writes tests first, runs the checks and a review, commits and reports each phase. Reviews the full branch at the end. Use only when the user runs /implement.
+description: Implements a plan from create-plan phase by phase. Writes tests first, runs the checks and a review, commits and reports each phase. At the end, does the manual checks, writes a test report and reviews the full branch. Use only when the user runs /implement.
 disable-model-invocation: true
 argument-hint: "[path of the plan]"
 allowed-tools:
@@ -39,6 +39,8 @@ If there is no plan, stop. Tell the user to run `/create-plan` first.
 6. If the user sets a level in the message, use it for the phases that the user names. Example: "all phases level 1".
 7. Tell the user the start phase and the level of each open phase in one short message. Do not wait.
 8. If the start phase waits for approval, continue with step 5 for this phase. Write its report from the plan and the diff.
+9. If all phases are done, continue with step 6. Skip each manual check that passed in the test report.
+   If a fix waits for approval, show its diff and the failed check again.
 
 ## Step 2: Implement the phase
 
@@ -52,13 +54,12 @@ If there is no plan, stop. Tell the user to run `/create-plan` first.
    Do both also if the plan does not name the file.
 3. If the code does not match the plan and the difference affects behavior, data or an interface, stop and report it.
    Otherwise adapt the change and continue. Name the deviation in the phase report.
-4. Run each success criterion from the groups "Automated" and "Agent". This skill calls them "checks".
-   Use only a local environment or a test environment for agent checks. Reason: a check can change data or send messages.
-   Compare the result with the expected result. After the checks, stop each process that you started and remove your test data.
-   If you cannot run an agent check, move it to the group "User". Write the reason into the phase report.
-5. If a check fails, fix the cause. If it still fails after two attempts, stop and report it.
-6. Check off each done item in the plan. Check off an item from the group "User" only if the user confirms it.
-7. If you stop in this step, set the phase to "stopped" in the section "Progress". Write the reason into the open points.
+4. Run each success criterion of the phase.
+5. If the plan assigns a manual check to this phase, do it now. Follow `references/manual-checks.md`.
+   Do all other manual checks in step 6.
+6. If a success criterion or a manual check fails, fix the cause. If it still fails after two attempts, stop and report it.
+7. Check off each done item in the plan.
+8. If you stop in this step, set the phase to "stopped" in the section "Progress". Write the reason into the open points.
    Reason: a new session then knows that the phase is not complete.
 
 ## Step 3: Review the phase
@@ -67,7 +68,7 @@ Do this step at each level.
 
 1. Start a review subagent with the prompt in `references/review.md`. Give it the path of the plan, the phase and the deviations from the plan.
 2. If no subagent tool is available, do the review yourself with the same prompt.
-3. Fix a finding in these cases. Then run the checks again.
+3. Fix a finding in these cases. Then run the success criteria again.
    - The plan covers the fix.
    - The finding concerns only code of this phase, and the fix does not change behavior.
 4. Report each other finding to the user. Do not fix it.
@@ -91,7 +92,7 @@ Never raise a level. Only the user can raise it.
 3. If the level is 2 or 3, commit the phase and show the report.
 4. After the commit, set the phase to "done" in the section "Progress". Add the commit hash.
 5. If the current level is 2 and the next phase has level 1, stop. Reason: the user must see the work before a risky phase.
-   Otherwise continue with the next phase.
+   Otherwise continue with the next phase. After the last phase, continue with step 6.
 
 Rules for commits:
 
@@ -100,28 +101,37 @@ Rules for commits:
 - Use the commit format of the project instructions.
 - Do not push, amend, rebase or reset. Reason: the user can then review and revert each phase locally.
 
-## Step 6: Review the branch
+## Step 6: Do the manual checks
 
-If the plan has only one phase, skip this step. Reason: the review of step 3 checked the same diff.
-Otherwise do this after the commit of the last phase:
+Do this step after the commit of the last phase. Reason: the manual checks test the finished state.
 
-1. Start a review subagent with the prompt in `references/final-review.md`. Give it the path of the plan.
+1. Do the manual checks of the plan. Follow `references/manual-checks.md`.
+2. If a check fails, fix the cause in a new commit. The reference tells when to stop for the user.
+3. Write the test report.
+
+## Step 7: Review the branch
+
+If the plan has only one phase and step 6 made no commit, skip this step. Reason: the review of step 3 checked the same diff.
+Otherwise do this after step 6:
+
+1. Start a review subagent with the prompt in `references/final-review.md`. Give it the path of the plan and the path of the test report.
 2. If no subagent tool is available, do the review yourself with the same prompt.
 3. Do not fix the findings. Reason: the phases are committed, and the user decides about each fix.
 
-## Step 7: Finish
+## Step 8: Finish
 
 1. Set the section "Progress" to done.
 2. Give a summary: one line for each phase with the commit hash, then all deviations and open points.
-   List the open checks from the group "User" of all phases.
-3. If you did step 6, show its findings. If there are no findings, write "No findings".
-4. Tell the user to run a bug review of the branch, for example `/code-review` in Claude Code or `/review` in Codex.
+3. Show the test report in full and give its path. If there is no test report, write "Only automated tests".
+4. If you did step 7, show its findings. If there are no findings, write "No findings".
+5. Tell the user to run a bug review of the branch, for example `/code-review` in Claude Code or `/review` in Codex.
    Reason: the reviews of this skill compare the code with the plan. They do not search for bugs.
-5. Tell the user to review the commits and to push when the review is done.
+6. Tell the user to review the commits and to push when the review is done.
 
 ## Guidelines
 
 - Talk to the user in the language of the user. Write the plan updates in simple technical English.
 - Keep the phase report short. The user reads it to decide where to look in the diff.
-- If the user gives feedback on a phase without a commit, change the working tree. Run the checks again and show the report again.
+- If the user gives feedback on a phase without a commit, change the working tree. Run the success criteria again and show the report again.
 - If the user gives feedback on a committed phase, fix it in a new commit. Do not amend.
+- If you change code after the manual checks, repeat the manual checks that use this code. Update the test report.

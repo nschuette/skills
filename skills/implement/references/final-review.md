@@ -1,11 +1,12 @@
 # Final review prompt
 
-Give this prompt to the review subagent. Replace the placeholder.
+Give this prompt to the review subagent. Replace the placeholders.
 
 ````markdown
 Review the full branch against its plan. Do not change files.
 
 Plan: <path of the plan>
+Test report: <path of the test report, or "None">
 All phases are committed.
 Get the base commit from the line `Commit:` in the plan.
 Check it with `git merge-base --is-ancestor <base> HEAD`.
@@ -20,6 +21,8 @@ Check these points:
 4. Out of scope: the branch changes nothing from the section "Out of scope".
 5. Consistency: a name, a pattern or a rule is the same in all phases.
 6. Leftovers: no phase leaves debug code, a temporary workaround, a TODO or code that a later phase made unused.
+7. Test report: if there is a test report, it contains each manual check of the plan.
+   Each passed check shows an action and a result that prove the requirement.
 
 Check the branch as a whole, across the phases.
 The user knows the deviations in the section "Progress". Report such a deviation only if it affects behavior, data or an interface.

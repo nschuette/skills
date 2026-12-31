@@ -9,7 +9,7 @@ This is my personal setup. You can use it, but I do not give support.
 | Skill | What it does | Start |
 | --- | --- | --- |
 | `create-plan` | Checks the task against the code and writes a phased implementation plan. Writes no code. | `/create-plan <task>` (Claude Code, Cursor) or `$create-plan <task>` (Codex), only on request |
-| `implement` | Implements a plan phase by phase, with tests first, checks, a review and a commit for each phase. If the plan has more than one phase, reviews the full branch at the end. | `/implement <plan>` (Claude Code, Cursor) or `$implement <plan>` (Codex), only on request |
+| `implement` | Implements a plan phase by phase, with tests first, checks, a review and a commit for each phase. Does the manual checks after the last phase and writes a test report. If the plan has more than one phase or a manual check led to a fix, reviews the full branch at the end. | `/implement <plan>` (Claude Code, Cursor) or `$implement <plan>` (Codex), only on request |
 | `learn` | Turns review feedback into a rule. Writes it to `coding-principles`, `ui-principles`, `doc-principles` or the project instructions, or proposes a lint rule or hook. | `/learn <feedback>` (Claude Code, Cursor) or `$learn <feedback>` (Codex), only on request |
 | `coding-principles` | Coding principles as if-then rules. Other skills read them when they plan, implement or review. | The agent loads it when it plans, writes or reviews code |
 | `ui-principles` | UI principles as if-then rules for feedback, layout, states, accessibility and motion. A design system of the project has priority. | The agent loads it when it plans, builds or reviews a UI |
@@ -94,7 +94,8 @@ Example: a plan for a Jira ticket.
 6. Start a fresh context and run `/implement <path of the plan>`. The agent shows the lines to copy.
    In Claude Code, run `/clear` first. In Cursor, open a new chat. In Codex, run `/new`, then `$implement <path of the plan>`.
    The agent implements one phase at a time and writes a report for each phase.
-   It also does the checks that it can do itself, for example a request to an endpoint. You do only the rest.
+   After the last phase, it does the manual checks of the plan, for example a request to an endpoint or steps in a browser.
+   It shows the results in a test report. You do only the checks that the agent cannot do.
    The level of the phase decides if the agent stops for your approval.
 
 The task can also be a text or a file:
@@ -117,22 +118,25 @@ You can also describe the task in the conversation first. Then run `/create-plan
 | 3 | Implements and commits all phases. Stops only after a phase with level 1. You review at the end. |
 
 At each level, `implement` runs the checks and a review against the plan.
+After the last phase, it does the manual checks. If a check fails, it fixes the cause in a new commit.
+If the fix changes code of a phase with level 1, it asks for your approval before the commit.
 Migrations, authentication, public APIs and payments always get level 1.
 `implement` can lower a level, for example when a check fails. Only you can raise a level.
 To set a maximum for a project, write it into the `CLAUDE.md` or `AGENTS.md` of the project, for example "Maximum autonomy level: 1".
 To change the levels for one run, say it at the start, for example `/implement <plan>, all phases level 1`.
 
-If the plan has more than one phase, a subagent reviews the full branch against the goal, the behavior and the decisions of the plan at the end.
+If the plan has more than one phase or a manual check led to a fix, a subagent reviews the full branch against the goal, the behavior and the decisions of the plan at the end.
 This review does not search for bugs. For bugs, run `/code-review` in Claude Code or `/review` in Codex.
 
 `implement` commits only on a feature branch. It never pushes, amends, rebases or resets.
 
 ## Work files
 
-`create-plan` writes plans into the project:
+`create-plan` writes plans into the project. `implement` writes the test report next to the plan:
 
 ```
 <project root>/.agent-work/plans/<branch>/YYYY-MM-DD-<slug>.plan.md
+<project root>/.agent-work/plans/<branch>/YYYY-MM-DD-<slug>.test-report.md
 ```
 
 You can open the files in your editor next to the code.

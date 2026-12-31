@@ -1,7 +1,8 @@
 # Autonomy levels
 
 Each phase of a plan has a level. The level tells `implement` how far it can go without the user.
-At each level, `implement` runs the automated checks, the agent checks and a review against the plan.
+At each level, `implement` runs the automated checks and a review against the plan in each phase.
+After the last phase, it does the manual checks. If a fix then changes code of a phase with level 1, it stops before the commit.
 
 | Level | Name | What `implement` does | Condition |
 |---|---|---|---|

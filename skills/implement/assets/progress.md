@@ -8,6 +8,8 @@ Status: <in progress or done> · Last update: <YYYY-MM-DD>
 | 2 | waiting for approval | 1 | |
 | 3 | open | 2 | |
 
+Manual checks: <open, stopped, waiting for approval, done, or none>
+
 Status of a phase: open, stopped, waiting for approval or done.
 
 Deviations:
