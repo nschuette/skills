@@ -22,8 +22,9 @@ Rejected options: one line for each option, with the reason.
 
 - <Decision about behavior that the task does not state>. Reason: <reason>.
 - <Exception to a requirement>. Source: <quote from the task or statement of the user>.
+- <Contradiction between the task and the code>. Applies: <statement that applies>.
 
-If there are no decisions and no exceptions, write "None".
+If there are no entries, write "None".
 
 ## Out of scope
 
@@ -48,6 +49,8 @@ Level: <1 to 3> · Reason: <one line>
 Automated:
 
 - [ ] `<exact command>`
+
+If the project has no automated checks, write "None".
 
 Manual:
 

@@ -1,8 +1,5 @@
 # Check the task
 
-A ticket shows what the ticket author knew when they wrote it.
-Before you plan, check the task against the code. Then the plan does not build on a wrong assumption.
-
 ## What to check
 
 1. Assumptions: the task states or implies a fact about the current system. Check each fact in the code.
@@ -23,6 +20,10 @@ Report only findings that change the plan. Do not list generic risks. Reason: a 
 - Fact: the code answers it. State it with a `path:line` reference. Do not ask.
 - Technical decision: the user can decide it. Ask it in step 4.
 - Product question: only the ticket author can decide it, for example the product manager.
+
+If the task contradicts the code, write the contradiction into the section "Decisions" of the plan. Name the statement that applies.
+Do this also if you do not ask about it.
+Reason: `implement` runs in a new session and asks again about a contradiction that the plan does not name.
 
 ## Ask the product questions
 

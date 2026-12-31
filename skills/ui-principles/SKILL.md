@@ -28,8 +28,8 @@ The rules give no brand colors, fonts or components. These come from the design 
 - **Roll back on failure.** If an optimistic update fails, restore the old state and show the error.
 - **No optimism for risk.** If an action moves money, deletes data or the user cannot undo it, wait for the server.
   Show the pending state on the button that started the action, not on the full page.
-- **Skeleton for long loads.** If content loads for more than about 1 s, show a skeleton in the shape of the layout.
-  If content loads in less than 300 ms, show no loading state. Reason: a short loading state only flickers.
+- **Skeleton after 300 ms.** Show no loading state in the first 300 ms. Reason: a short loading state only flickers.
+  If the content is still missing then, show a skeleton in the shape of the layout.
 
 ## Targets and choices
 
@@ -85,6 +85,7 @@ The rules give no brand colors, fonts or components. These come from the design 
 - **Short and eased.** Keep UI animations between 150 and 300 ms.
   Use ease-out for elements that enter.
 - **No motion for frequent actions.** If users do an action many times a day, do not animate it.
-- **Transform and opacity.** Animate only `transform` and `opacity`. Reason: other properties cause layout work and stutter.
+- **Transform and opacity.** Animate only `transform` and `opacity`. Reason: other properties can cause layout work and stutter.
+  If a pattern in `references/motion.md` names another property, use it only for small elements.
 - **Reduced motion.** If the user sets `prefers-reduced-motion`, replace movement with a fade or with no animation.
 - **Motion patterns.** Before you build an animation, read `references/motion.md`.

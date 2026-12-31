@@ -6,6 +6,9 @@ Status: <in progress or done> · Last update: <YYYY-MM-DD>
 |---|---|---|---|
 | 1 | done | 1 | `<short hash>` |
 | 2 | waiting for approval | 1 | |
+| 3 | open | 2 | |
+
+Status of a phase: open, stopped, waiting for approval or done.
 
 Deviations:
 

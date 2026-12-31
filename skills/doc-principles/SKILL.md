@@ -22,13 +22,15 @@ The rules do not apply to chat replies, commit messages and pull request texts.
 
 ## Language
 
-These rules follow ASD-STE100 (Simplified Technical English) without its strict dictionary.
+These rules follow ASD-STE100 (Simplified Technical English) without its strict dictionary and its word limits.
 They apply in each language, also in German.
 If the project has no documentation language, use the language of the existing documentation.
 
 - **Imperative for steps.** Write instructions in the imperative: "Read the file." Not: "You should read the file."
 - **One instruction per sentence.** Reason: readers and agents miss the second instruction in a sentence.
-- **Short sentences.** Keep instructions to 20 words or fewer. Keep descriptive sentences to 25 words or fewer.
+- **Short sentences.** Write short sentences with one idea each.
+  If ideas depend on each other, for example in an ADR or an explanation, connect them in a paragraph.
+  Reason: a chain of separate short sentences hides how the ideas connect.
 - **Active voice.** Use the active voice. Reason: the passive voice hides who does the action.
 - **One word for one thing.** Use one word for one thing. Do not use synonyms.
   If the project has a glossary, use its word. Reason: a reader takes a synonym for a second thing.

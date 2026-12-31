@@ -5,7 +5,6 @@ If the project has a template for a type, use the template.
 
 ## Code comments
 
-- Write a comment only to explain why. The code shows what it does.
 - If a comment describes a step of the code, rename the code or extract a function instead.
 - Do not leave commented-out code. Reason: git keeps the old version.
 
@@ -14,7 +13,6 @@ If the project has a template for a type, use the template.
 - Write a docblock only for a public API.
 - If the types tell enough, do not write a docblock.
   Examples of what types do not tell: units, exceptions, side effects, thread safety, the meaning of `null`.
-- If the signature has a type, do not repeat the type in the docblock.
 - If the language has a convention for docblocks, follow it.
   Example: in Go, start the comment with the name of the function.
 

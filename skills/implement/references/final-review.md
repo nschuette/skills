@@ -8,7 +8,8 @@ Review the full branch against its plan. Do not change files.
 Plan: <path of the plan>
 All phases are committed.
 Get the base commit from the line `Commit:` in the plan.
-If the plan has no commit, use `git merge-base HEAD origin/HEAD`.
+Check it with `git merge-base --is-ancestor <base> HEAD`.
+If the plan has no commit or the check fails, use `git merge-base HEAD origin/HEAD`. Reason: a rebase replaces the commits of the branch.
 Run `git log --oneline <base>..HEAD` and `git diff <base>..HEAD`. Read each new file fully.
 
 Check these points:
@@ -20,8 +21,9 @@ Check these points:
 5. Consistency: a name, a pattern or a rule is the same in all phases.
 6. Leftovers: no phase leaves debug code, a temporary workaround, a TODO or code that a later phase made unused.
 
-Do not check what the review of each phase checked.
-Do not look for bugs. Another review does this.
+Check the branch as a whole, across the phases.
+The user knows the deviations in the section "Progress". Report such a deviation only if it affects behavior, data or an interface.
+Do not search for bugs. Another review does this. If you see a bug, report it as "Possible bug".
 Report each finding in one line: `path:line`, the problem, and the point of the list.
 If there are no findings, write "No findings".
 ````

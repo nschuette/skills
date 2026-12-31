@@ -20,12 +20,12 @@ Project conventions are not in this file. They are in the `CLAUDE.md` or `AGENTS
 
 - **Task sets the scope.** If the task does not ask for a change, do not make it.
   Example: in a bugfix, do not refactor the function next to it.
-- **Ask about different scope.** If the existing code has a different scope than the task, ask which one applies.
-  Example: the task says "all users", the existing code checks an admin flag.
-- **No guessed defaults.** If a requirement is unclear, ask. Do not choose a default silently.
+- **No guessed defaults.** If a requirement is unclear and the readings lead to different behavior, data or interfaces, ask.
+  Otherwise choose one reading and name it in the result.
 - **Push back first.** If the task conflicts with the code, the plan or a rule here, tell the user before you change code.
   Give the reason and an alternative. Wait for the decision. Then follow it.
-  Example: the task says "store the date as a string", the existing code uses `DateTimeImmutable`.
+  Examples: the task says "store the date as a string", the existing code uses `DateTimeImmutable`.
+  The task says "all users", the existing code checks an admin flag.
 - **Push back only on real conflicts.** If the task explicitly asks to change existing code, it does not conflict with that code.
   Example: "change the dates from `DateTimeImmutable` to strings".
   If the user already decided the conflict, do not ask again. Example: the decision is in the plan.
@@ -48,9 +48,9 @@ Project conventions are not in this file. They are in the `CLAUDE.md` or `AGENTS
 
 - **No silent catch.** Never catch an error and ignore it. Do not hide an error behind a fallback value.
   Reason: the error then appears later at a different place.
-- **Catch only to handle.** If you cannot handle an error at a place, do not catch it there.
-  Let it propagate to the entry point.
+- **Catch only to handle.** If you can handle an error at a place, catch it there.
   Example: retry the call, or wrap the error in a domain error with context.
+  If you cannot handle it, let it propagate to the entry point.
 - **Cheap checks first.** Validate the input before expensive work and before side effects.
   Expect that the action can still fail. Reason: the state can change after the check.
 
@@ -60,6 +60,7 @@ Project conventions are not in this file. They are in the `CLAUDE.md` or `AGENTS
   Examples: the end user, the developer who calls the code, your own team.
   Use words that this reader knows.
 - **Cause and next step.** Tell what failed, which value caused it and what the reader can do.
+  If the value is secret, for example a password or a token, do not name it.
   If the reader can do nothing, say so. Do not invent a step.
   Example: "`from` (2026-03-04) is after `to` (2026-03-01). Set `to` to a later date.", not "Invalid request".
 - **Translate at the entry point.** Turn an internal error into a message for the reader at the entry point.
@@ -68,11 +69,10 @@ Project conventions are not in this file. They are in the `CLAUDE.md` or `AGENTS
 - **Reveal only what the reader may know.** Do not show stack traces, SQL, host names or secrets to an external reader.
   Do not reveal data about other users.
   If the existence of a resource is confidential, answer the same way as for a resource that does not exist.
-- **Details in the log.** If you hide details from the reader, log them with a request ID.
-  Return the same ID to the reader.
-  Do not log secrets.
+- **Details in the log.** If you hide details from the reader, log them. Do not log secrets.
+  If the project has request IDs, log the details with the ID and return the same ID to the reader.
 - **One error format.** If the project has an error format, use it.
-  Give each error that a client can handle a stable code.
+  If the project has error codes, give each new error a stable code.
   Reason: clients must not parse the message text.
 
 ## Tests

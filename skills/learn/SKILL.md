@@ -11,6 +11,7 @@ allowed-tools:
   - Read(~/.claude/skills/ui-principles/**)
   - Read(~/.claude/skills/doc-principles/**)
   - Read(~/.claude/plugins/cache/nschuette/**)
+  - Read(~/.claude/plugins/synced/*/nschuette-skills/**)
 ---
 
 # Learn from feedback
@@ -33,12 +34,16 @@ If there is no feedback in any source, ask for it and stop.
 Choose one place with `references/places.md`.
 Reason: a rule in the wrong place either applies in projects where it is wrong, or it is missing where it is needed.
 
+If the place is a tool, tell the user the file and the setting. Then stop. Do not change the tool configuration.
+Reason: a new lint rule or hook can fail on existing code. The user decides when to add it.
+
 ## Step 3: Check the place
 
 1. Read the target file fully.
 2. If the target file has a rule for the same problem, sharpen that rule. Do not add a second rule.
 3. If the target file has a rule that conflicts with the new rule, show both to the user and ask.
 4. If the agent already follows the rule without help, tell the user. Reason: such a rule costs context and adds nothing.
+5. If the new rule makes an existing rule unnecessary, propose to remove the existing rule in the same diff.
 
 ## Step 4: Write the rule
 
@@ -57,13 +62,11 @@ Reason: a rule in the wrong place either applies in projects where it is wrong, 
 
 ## Step 6: Write and hand over
 
-1. If the place is a tool, do not change the tool configuration. Tell the user the file and the setting. Stop.
-   Reason: a new lint rule or hook can fail on existing code. The user decides when to add it.
-2. Write the rule into the target file.
-3. Do not commit. Reason: the user reviews and commits the change.
-4. If the target is `coding-principles`, `ui-principles` or `doc-principles`, tell the user to commit the change in the skills repository.
+1. Write the rule into the target file.
+2. Do not commit. Reason: the user reviews and commits the change.
+3. If the target is `coding-principles`, `ui-principles` or `doc-principles`, tell the user to commit the change in the skills repository.
    Then tell the user to run its `install.sh`.
-   If the skill folder is in `~/.claude/plugins/cache/`, tell the user to push the change and update the plugin instead of `install.sh`.
+   If the skill folder is in `~/.claude/plugins/`, tell the user to push the change and update the plugin instead of `install.sh`.
 
 ## Guidelines
 

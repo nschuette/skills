@@ -9,6 +9,7 @@ allowed-tools:
   - Bash(git symbolic-ref *)
   - Read(~/.claude/skills/create-plan/**)
   - Read(~/.claude/plugins/cache/nschuette/**)
+  - Read(~/.claude/plugins/synced/*/nschuette-skills/**)
 ---
 
 # Create a plan
@@ -30,7 +31,6 @@ Do not change project code. Do not commit.
 6. The plan folder is `<project root>/.agent-work/plans/<branch>/`.
 7. If `<project root>/.agent-work/.gitignore` does not exist, create it with the single line `*`.
    Reason: then git ignores the folder and never commits a work file. Nothing changes in the repository.
-8. Run each git command of this step on its own. Reason: the allowed tools match only single commands.
 
 ## Step 2: Collect context
 
@@ -40,6 +40,7 @@ Do not change project code. Do not commit.
 4. Read all files and links that the user gave. Read them fully.
 5. List the requirements of the task before you explore the code. Keep the words that set the scope, for example "always" or "for all users". Reason: the existing code must not change what the task requires.
 6. Find the commands for tests, lint and build. Look in `CLAUDE.md`, `AGENTS.md`, `README`, `Makefile`, `package.json` and `composer.json`. If you cannot find them, ask. Do not guess.
+   If the project has no automated checks, plan with manual criteria.
 7. Explore the code that the task touches. Find existing patterns that the change can follow. A pattern shows how to build the change. The task decides what the change does.
 8. If the skill `coding-principles` is available, load it. Use its rules for the design decisions of the plan.
    If the task changes a UI and the skill `ui-principles` is available, load it too.
@@ -53,13 +54,12 @@ Ask the questions together with the questions of step 4, before the outline.
 
 ## Step 4: Clarify
 
-1. Ask only what the code cannot tell you: decisions, constraints and scope.
-2. Do not ask about facts that you found. State them instead.
-3. If a pattern contains an exception that the task does not state, ask if the exception applies to this task.
+1. Ask only what the code cannot tell you: decisions, constraints and scope. State the facts that you found.
+2. If a pattern contains an exception that the task does not state, ask if the exception applies to this task.
    An exception is a condition that makes a requirement not apply, for example a flag, a parameter, a role or a fallback.
    Reason: the existing code can have a different scope than this task.
-4. Ask all questions in one message. If the task is clear, do not ask.
-5. If the task contains independent parts, propose one plan for each part.
+3. Ask all questions in one message. If the task is clear, do not ask.
+4. If the task contains independent parts, propose one plan for each part.
 
 ## Step 5: Choose the approach
 
@@ -82,8 +82,11 @@ Show the user:
 - The phases, with one line for each phase. Give each phase a level and the reason for the level.
 - What is out of scope.
 - Each exception to a requirement, with its source.
+- Each contradiction between the task and the code, with the statement that applies.
 
-Then stop and wait for approval.
+If the plan has one phase, no question is open and the task does not contradict the code, continue with step 7.
+Reason: the user approves the plan in step 9.
+Otherwise stop and wait for approval.
 
 Rules for phases:
 
@@ -91,10 +94,11 @@ Rules for phases:
 - Each phase can be verified and committed on its own.
 - Put foundations first, then logic, then wiring.
 - Use as few phases as possible. One phase is correct for a small task.
-- If a phase changes behavior, it starts with a test for the new behavior. Reason: the test shows that the phase works.
+- If a behavior change needs a large refactoring first, put the refactoring into its own phase.
+  Reason: the user then reviews the behavior change alone.
+- If the project has automated tests and a phase changes behavior, the phase starts with a test for the new behavior. Reason: the test shows that the phase works.
 
 Choose the level of each phase with `references/autonomy-levels.md`.
-The level tells `implement` if it stops after the phase.
 
 ## Step 7: Write the plan
 
@@ -109,23 +113,23 @@ Read the plan again and check these points. Fix each problem in the plan.
 
 1. Coverage: each requirement of the task and each acceptance criterion of the ticket has a row in the table "Behavior" and a phase.
    The phase covers the full scope of the requirement. Compare the scope with the words of the task.
-2. Exceptions: each exception in the plan is in the section "Decisions" with a source in the task or in a statement of the user.
+2. Decisions: the section "Decisions" contains each contradiction between the task and the code, and each exception.
+   Each exception has a source in the task or in a statement of the user.
    "The existing code does it" is not a source.
    If an exception has no source, ask the user. If the user does not confirm it, remove it.
 3. Bypasses: if the plan adds a restriction, the restriction applies on each path to the same data.
    Examples of paths: request parameters, other endpoints, jobs, caches and aggregates.
 4. Precision: each line decides something. Replace vague lines such as "handle edge cases" or "add validation" with the exact behavior.
 5. Names: each file, function and signature has the same name in all phases.
-6. Checks: each phase has automated success criteria with exact commands.
-   If a phase changes behavior, its first change adds a test for this behavior.
+6. Phases: each phase follows the rules of step 6. Its success criteria contain exact commands or manual checks.
 7. Levels: each phase has a level and a reason. Each level follows `references/autonomy-levels.md`.
 8. Review focus: each phase names what only a human can judge. Do not list what tests or lint check.
 9. Principles: the plan follows the rules of `coding-principles`. If you loaded `ui-principles` or `doc-principles`, the plan follows their rules too.
    If a phase changes a UI view with data, its table "Behavior" names the loading, empty and error state.
    If the plan breaks a rule on purpose, add the rule and the reason to the section "Decisions".
 10. Size: the plan is shorter than the code that it describes. Replace function bodies with signatures and test names.
-   The part before the first phase has 40 lines or fewer. Reason: the user reads this part to approve the plan.
-   Each phase has 7 changes or fewer. If a phase has more, merge related changes or split the phase.
+    The part before the first phase has 40 lines or fewer. Reason: the user reads this part to approve the plan.
+    Each phase has 7 changes or fewer. If a phase has more, merge related changes or split the phase.
 
 ## Step 9: Hand over
 
@@ -145,13 +149,9 @@ When the user gives feedback, change the plan file. Then show only what changed.
 
 - If the user corrects a fact, check the correction in the code before you use it.
 - Write the plan in simple technical English. Do this also when a terse output style is active. Reason: the user and a new session must understand the plan without this chat.
-  - Write sentences of 20 words or fewer, in the active voice.
-  - Use one word for one thing in the full plan.
   - Start each change with a verb: "Add", "Change", "Remove" or "Move".
   - Write one line for each change. Give a reason only if it is not obvious.
 - Talk to the user in the language of the user.
-- Keep the plan short. Do not describe what the reader can see in the code.
-- Show code only where the exact form is important: signatures, config keys, SQL.
-- Show a signature as code. Do not describe it in words.
+- Show code only where the exact form is important: signatures, config keys, SQL. Do not describe a signature in words.
 - If a flow changes across more than two components, add a Mermaid diagram of the new flow to "Approach".
 - Do not define a commit format. The project instructions define it.

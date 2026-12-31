@@ -12,7 +12,6 @@ Each pattern names when to use it, how to build it and when not to use it.
 - If the project has a motion library, use it.
   If it has none, use CSS transitions first and the View Transitions API second.
 - Do not add a motion library without approval of the user.
-- Give each pattern a fallback for `prefers-reduced-motion`: a fade or no animation.
 
 ## Pulse to confirm
 
@@ -41,12 +40,6 @@ Each pattern names when to use it, how to build it and when not to use it.
 - Build: move the element less than the pointer past the limit. On release, spring back to the limit.
   Reason: the user feels the limit and sees that the input worked.
 - Do not use: for normal scroll. The browser or the operating system does it already.
-
-## Reveal with masks
-
-- Use: content appears step by step, for example an image or a heading.
-- Build: animate `clip-path` or `mask` to reveal the content. Do not move the full block.
-- Do not use: in work UIs that users open many times a day. The pattern fits landing pages better.
 
 ## Stage the focus
 
