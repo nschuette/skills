@@ -44,6 +44,29 @@ Project conventions are not in this file. They are in the `CLAUDE.md` or `AGENTS
 - **Catch only to handle.** If you cannot handle an error at a place, do not catch it there.
   Let it propagate to the entry point.
   Example: retry the call, or wrap the error in a domain error with context.
+- **Cheap checks first.** Validate the input before expensive work and before side effects.
+  Expect that the action can still fail. Reason: the state can change after the check.
+
+## Error messages
+
+- **Reader first.** Before you write an error message, decide who reads it.
+  Examples: the end user, the developer who calls the code, your own team.
+  Use words that this reader knows.
+- **Cause and next step.** Tell what failed, which value caused it and what the reader can do.
+  If the reader can do nothing, say so. Do not invent a step.
+  Example: "`from` (2026-03-04) is after `to` (2026-03-01). Set `to` to a later date.", not "Invalid request".
+- **Translate at the entry point.** Turn an internal error into a message for the reader at the entry point.
+  Keep the original error as the cause.
+  Reason: only the entry point knows what the reader wanted and what the reader may see.
+- **Reveal only what the reader may know.** Do not show stack traces, SQL, host names or secrets to an external reader.
+  Do not reveal data about other users.
+  If the existence of a resource is confidential, answer the same way as for a resource that does not exist.
+- **Details in the log.** If you hide details from the reader, log them with a request ID.
+  Return the same ID to the reader.
+  Do not log secrets.
+- **One error format.** If the project has an error format, use it.
+  Give each error that a client can handle a stable code.
+  Reason: clients must not parse the message text.
 
 ## Tests
 
