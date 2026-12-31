@@ -12,7 +12,7 @@ Project conventions are not in this file. They are in the `CLAUDE.md` or `AGENTS
 ## How to use
 
 1. If a project instruction conflicts with a rule, follow the project instruction. Reason: the team agreed on it.
-2. If the task conflicts with a rule, follow the task. Name the conflict to the user.
+2. If the task conflicts with a rule, follow "Push back first" in the section "Scope".
 3. If you review a change, report each violation with the name of the rule.
 4. Do not report a violation that lint, the formatter or the type check finds.
 
@@ -23,6 +23,13 @@ Project conventions are not in this file. They are in the `CLAUDE.md` or `AGENTS
 - **Ask about different scope.** If the existing code has a different scope than the task, ask which one applies.
   Example: the task says "all users", the existing code checks an admin flag.
 - **No guessed defaults.** If a requirement is unclear, ask. Do not choose a default silently.
+- **Push back first.** If the task conflicts with the code, the plan or a rule here, tell the user before you change code.
+  Give the reason and an alternative. Wait for the decision. Then follow it.
+  Example: the task says "store the date as a string", the existing code uses `DateTimeImmutable`.
+- **Push back only on real conflicts.** If the task explicitly asks to change existing code, it does not conflict with that code.
+  Example: "change the dates from `DateTimeImmutable` to strings".
+  If the user already decided the conflict, do not ask again. Example: the decision is in the plan.
+  If the conflict does not affect behavior, data or an interface, do not wait. Follow the task. Name the conflict in the result.
 
 ## Changes
 
