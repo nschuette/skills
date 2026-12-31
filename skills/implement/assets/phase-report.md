@@ -17,6 +17,7 @@ Level: <level> · Status: <done, waiting for approval, or stopped>
 **Checks**
 
 - `<command>`: <passed or failed>
+- <agent check>: <passed or failed, with the result that you saw>
 
 **Review findings**
 
@@ -24,4 +25,4 @@ Level: <level> · Status: <done, waiting for approval, or stopped>
 
 **Check manually**
 
-- <what the user checks, from the review focus of the phase>
+- <check from the group "User", or a point from the review focus of the phase>

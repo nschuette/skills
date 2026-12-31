@@ -1,7 +1,7 @@
 # Autonomy levels
 
 Each phase of a plan has a level. The level tells `implement` how far it can go without the user.
-At each level, `implement` runs the automated success criteria and a review against the plan.
+At each level, `implement` runs the automated checks, the agent checks and a review against the plan.
 
 | Level | Name | What `implement` does | Condition |
 |---|---|---|---|

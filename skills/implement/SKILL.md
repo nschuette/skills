@@ -52,9 +52,12 @@ If there is no plan, stop. Tell the user to run `/create-plan` first.
    Do both also if the plan does not name the file.
 3. If the code does not match the plan and the difference affects behavior, data or an interface, stop and report it.
    Otherwise adapt the change and continue. Name the deviation in the phase report.
-4. Run each automated success criterion of the phase. This skill calls them "checks".
+4. Run each success criterion from the groups "Automated" and "Agent". This skill calls them "checks".
+   Use only a local environment or a test environment for agent checks. Reason: a check can change data or send messages.
+   Compare the result with the expected result. After the checks, stop each process that you started and remove your test data.
+   If you cannot run an agent check, move it to the group "User". Write the reason into the phase report.
 5. If a check fails, fix the cause. If it still fails after two attempts, stop and report it.
-6. Check off each done item in the plan.
+6. Check off each done item in the plan. Check off an item from the group "User" only if the user confirms it.
 7. If you stop in this step, set the phase to "stopped" in the section "Progress". Write the reason into the open points.
    Reason: a new session then knows that the phase is not complete.
 
@@ -110,6 +113,7 @@ Otherwise do this after the commit of the last phase:
 
 1. Set the section "Progress" to done.
 2. Give a summary: one line for each phase with the commit hash, then all deviations and open points.
+   List the open checks from the group "User" of all phases.
 3. If you did step 6, show its findings. If there are no findings, write "No findings".
 4. Tell the user to run a bug review of the branch, for example `/code-review` in Claude Code or `/review` in Codex.
    Reason: the reviews of this skill compare the code with the plan. They do not search for bugs.

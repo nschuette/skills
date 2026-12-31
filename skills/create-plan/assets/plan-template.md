@@ -50,11 +50,15 @@ Automated:
 
 - [ ] `<exact command>`
 
-If the project has no automated checks, write "None".
+Agent:
 
-Manual:
+- [ ] <exact action, for example a request to an endpoint>: <expected result>
 
-- [ ] <what the user checks in the result>
+User:
+
+- [ ] <what only the user can check, with the reason>
+
+If a group has no checks, write "None".
 
 ## Phase 2: <Name>
 

@@ -94,6 +94,7 @@ Example: a plan for a Jira ticket.
 6. Start a fresh context and run `/implement <path of the plan>`. The agent shows the lines to copy.
    In Claude Code, run `/clear` first. In Cursor, open a new chat. In Codex, run `/new`, then `$implement <path of the plan>`.
    The agent implements one phase at a time and writes a report for each phase.
+   It also does the checks that it can do itself, for example a request to an endpoint. You do only the rest.
    The level of the phase decides if the agent stops for your approval.
 
 The task can also be a text or a file:
