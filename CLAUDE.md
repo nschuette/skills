@@ -12,7 +12,8 @@ Personal skills for AI coding agents. It supports Claude Code and the Codex app.
   - `agents/openai.yaml`: Codex settings, for example the invocation policy.
 - `.claude-plugin/`: the marketplace `nschuette` with the Claude Code plugin `nschuette-skills`. The plugin reads all skills from `skills/`.
 - `install.sh`: copies each skill folder into `~/.claude/skills/` and `~/.agents/skills/`. Run it again after each change.
-- `README.md`: install steps and the list of skills. Update the list when you add or remove a skill.
+- `README.md`: overview, plugin install and the list of skills. Update the list when you add or remove a skill.
+- `docs/install.md`: all install ways, updates, recommended settings and cloud sessions.
 
 ## Writing rules
 
