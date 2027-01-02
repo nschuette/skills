@@ -90,9 +90,8 @@ Show the user:
 - Each exception to a requirement, with its source.
 - Each contradiction between the task and the code, with the statement that applies.
 
-If the plan has one phase, no question is open and the task does not contradict the code, continue with step 7.
-Reason: the user approves the plan in step 9.
-Otherwise stop and wait for approval.
+If a question is open or the task contradicts the code, stop and wait for approval.
+Otherwise continue with step 7. Reason: the user approves the plan in step 9.
 
 Rules for phases:
 
