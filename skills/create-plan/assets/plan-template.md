@@ -2,6 +2,7 @@
 
 Project: <project> · Branch: <branch> · Commit: <short hash> · Date: <YYYY-MM-DD>
 Ticket: <ticket key or link, or "none">
+Concept: <path of the concept, or "none">
 
 ## Goal
 

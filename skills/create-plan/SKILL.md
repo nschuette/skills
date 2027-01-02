@@ -2,7 +2,7 @@
 name: create-plan
 description: Writes a phased implementation plan with success criteria to .agent-work/plans/<branch>/ in the project. Writes no code. Use only when the user runs /create-plan.
 disable-model-invocation: true
-argument-hint: "[task, ticket or file]"
+argument-hint: "[task, ticket, concept or file]"
 allowed-tools:
   - Bash(git branch --show-current)
   - Bash(git rev-parse *)
@@ -39,6 +39,7 @@ Do not change project code. Do not commit.
    Check each fact against the code before the plan depends on it. Reason: the explanation describes the code at its commit.
 3. If the plan folder already contains a plan for this task, ask the user: update it or write a new one.
 4. Read all files and links that the user gave. Read them fully.
+   If the task is a concept from `create-concept` (`*.concept.md`), follow `references/concept-input.md`.
 5. List the requirements of the task before you explore the code. Keep the words that set the scope, for example "always" or "for all users". Reason: the existing code must not change what the task requires.
 6. Find the commands for tests, lint and build. Look in `CLAUDE.md`, `AGENTS.md`, `README`, `Makefile`, `package.json` and `composer.json`. If you cannot find them, ask. Do not guess.
    If the project has no automated checks, plan with manual checks.

@@ -38,12 +38,13 @@ Follow its rules. These additions apply only to this repository:
 
 ## Agent work files
 
-Skills write work files (plans, test reports, explanations, review guides) into the project, in the folder `.agent-work/`:
+Skills write work files (concepts, plans, test reports, explanations, review guides) into the project, in the folder `.agent-work/`:
 
 ```
 <project root>/.agent-work/
   plans/<branch>/YYYY-MM-DD-<slug>.plan.md
   plans/<branch>/YYYY-MM-DD-<slug>.test-report.md
+  concepts/YYYY-MM-DD-<slug>.concept.md
   explain/<slug>.explain.md
   walkthrough/<slug>.walkthrough.md
 ```

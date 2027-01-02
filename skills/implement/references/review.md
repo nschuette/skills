@@ -6,6 +6,7 @@ Give this prompt to the review subagent. Replace the placeholders.
 Review one phase of an implementation against its plan. Do not change files.
 
 Plan: <path of the plan>
+Concept: <path of the concept from the plan, or "None">
 Phase: <number and name>
 Deviations: <deviations from the plan, or "None">
 The phase is not committed yet. Run `git status --short` and `git diff HEAD`. Read each new file fully.
@@ -20,6 +21,7 @@ Check these points:
 4. Tests: the new tests check the behavior of the phase. A test that cannot fail does not count.
 5. Bypasses: if the phase adds a restriction, it applies on each path to the same data.
 6. Decisions: the code follows the section "Decisions".
+   If there is a concept, the code follows its data model, interfaces and error cases. If the plan differs, the plan applies.
 7. Documentation: if the diff makes existing documentation wrong, the diff updates it too.
 8. Principles: if the skill `coding-principles` is available, load it. The code follows its rules.
    If the phase changes a UI and the skill `ui-principles` is available, load it. The UI follows its rules.

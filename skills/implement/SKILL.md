@@ -30,6 +30,9 @@ If there is no plan, stop. Tell the user to run `/create-plan` first.
 3. Read the plan fully.
    If the line `Branch:` in the plan names another branch than the current branch, stop. Tell the user both branches.
    Reason: the plan describes the code of its branch.
+   If the line `Concept:` in the plan names a file, read it fully. It defines the data model, the interfaces and the error cases.
+   If the plan and the concept differ, follow the plan. Reason: the plan is newer.
+   If the file does not exist, stop and tell the user.
    If the skill `coding-principles` is available, load it. Follow its rules in each phase.
    If the plan changes a UI and the skill `ui-principles` is available, load it too.
    If the plan changes documentation and the skill `doc-principles` is available, load it too.

@@ -6,6 +6,7 @@ Give this prompt to the review subagent. Replace the placeholders.
 Review the full branch against its plan. Do not change files.
 
 Plan: <path of the plan>
+Concept: <path of the concept from the plan, or "None">
 Test report: <path of the test report, or "None">
 All phases are committed.
 Get the base commit from the line `Commit:` in the plan.
@@ -18,6 +19,7 @@ Check these points:
 1. Goal: the branch reaches the goal of the plan.
 2. Behavior: each row of the table "Behavior" is true in the code. Check the words that set the scope, for example "always" or "for all users".
 3. Decisions: the code follows the section "Decisions".
+   If there is a concept, the code follows its data model, interfaces and error cases. If the plan differs, the plan applies.
 4. Out of scope: the branch changes nothing from the section "Out of scope".
 5. Consistency: a name, a pattern or a rule is the same in all phases.
 6. Leftovers: no phase leaves debug code, a temporary workaround, a TODO or code that a later phase made unused.
