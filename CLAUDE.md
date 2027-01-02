@@ -11,7 +11,7 @@ Personal skills for AI coding agents. It supports Claude Code and the Codex app.
   - `scripts/`: code that the agent runs.
   - `agents/openai.yaml`: Codex settings, for example the invocation policy.
 - `.claude-plugin/`: the marketplace `nschuette` with the Claude Code plugin `nschuette-skills`. The plugin reads all skills from `skills/`.
-- `install.sh`: copies each skill folder into `~/.claude/skills/` and `~/.agents/skills/`. Run it again after each change.
+- `scripts/install.sh`: copies each skill folder into `~/.claude/skills/` and `~/.agents/skills/`. Run it again after each change.
 - `README.md`: overview, plugin install and the list of skills. Update the list when you add or remove a skill.
 - `docs/install.md`: all install ways, updates, recommended settings and cloud sessions.
 
@@ -32,7 +32,7 @@ Follow its rules. These additions apply only to this repository:
 - In `SKILL.md`, refer to other files with a path relative to the skill folder, for example `references/api.md`.
 - If a skill starts a workflow or writes files, set `disable-model-invocation: true` and add `agents/openai.yaml` with `allow_implicit_invocation: false`. Then the skill runs only when the user starts it.
 - Write `$ARGUMENTS` only once, and only in a line that also makes sense without substitution. Reason: only Claude Code replaces it.
-- A skill must work without this repository. It cannot rely on this `CLAUDE.md`, because `install.sh` copies only the skill folder.
+- A skill must work without this repository. It cannot rely on this `CLAUDE.md`, because `scripts/install.sh` copies only the skill folder.
 - Do not put project-specific details in a skill: test commands, commit format, ticket keys. These come from the project's `CLAUDE.md` or `AGENTS.md`.
 - Do not put company-internal details in this repository. The repository can become public.
 
@@ -79,6 +79,6 @@ Reason: Claude Code offers a plugin update only if `version` changes.
 
 ## Test a skill
 
-1. Run `./install.sh`.
+1. Run `./scripts/install.sh`.
 2. Start a new session of each supported agent in a test project.
 3. Run the skill and check the result.

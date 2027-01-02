@@ -3,10 +3,10 @@
 | Way | Agents | Systems |
 | --- | --- | --- |
 | [Plugin](#plugin) | Claude Code | macOS, Linux, Windows |
-| [`install.sh`](#installsh) | Claude Code, Codex app | macOS, Linux |
+| [`scripts/install.sh`](#scriptsinstallsh) | Claude Code, Codex app | macOS, Linux |
 | [Manual copy](#manual-copy) | Codex app | Windows |
 
-In Claude Code, do not use the plugin and `install.sh` together, because then each skill shows two times.
+In Claude Code, do not use the plugin and `scripts/install.sh` together, because then each skill shows two times.
 
 ## Plugin
 
@@ -33,12 +33,12 @@ To get automatic updates, run `/plugin`, open the marketplace `nschuette` and tu
 `learn` needs a clone of this repository to change a principles skill, because Claude Code installs only a copy of the plugin.
 It asks for the path of the clone. Then push the change and update the plugin.
 
-## install.sh
+## scripts/install.sh
 
 ```bash
 git clone https://github.com/nschuette/skills.git
 cd skills
-./install.sh
+./scripts/install.sh
 ```
 
 The script copies the skills into `~/.claude/skills/` (Claude Code) and `~/.agents/skills/` (Codex app).
@@ -46,7 +46,7 @@ To use different folders, set `CLAUDE_SKILLS_DIR` and `AGENTS_SKILLS_DIR`.
 
 If you use Claude Code, add the [recommended settings](#recommended-settings).
 
-To update the skills, run `git pull` and `./install.sh` again. The script does not replace skills from other sources.
+To update the skills, run `git pull` and `./scripts/install.sh` again. The script does not replace skills from other sources.
 
 If you also have the plugin in claude.ai, run `claude plugin disable nschuette-skills@synced` in a terminal.
 Reason: Claude Code also loads the plugins of your claude.ai account.
@@ -75,7 +75,7 @@ For Claude Code, add this to `~/.claude/settings.json`:
 ```
 
 - `allow`: the agent reads the files of a skill without a prompt. The `allowed-tools` of a skill are not sufficient, because they apply only in the first turn.
-  The rules are for `install.sh`, the plugin and the plugin from claude.ai, in this order.
+  The rules are for `scripts/install.sh`, the plugin and the plugin from claude.ai, in this order.
 - `ask`: the agent asks before each push. Reason: the push makes the work visible to others.
 
 ## Cloud sessions of Claude Code
@@ -85,5 +85,5 @@ To get the skills there, add these lines to the setup script of the cloud enviro
 
 ```bash
 git clone --depth 1 https://github.com/nschuette/skills.git /tmp/nschuette-skills
-/tmp/nschuette-skills/install.sh
+/tmp/nschuette-skills/scripts/install.sh
 ```

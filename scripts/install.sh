@@ -7,7 +7,7 @@
 # After a change in the repository, run the script again.
 set -euo pipefail
 
-REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # This file marks a skill folder that the script copied. The script replaces only marked folders.
 MARKER=".installed-by-skills-repo"
 

@@ -65,8 +65,8 @@ Reason: a new lint rule or hook can fail on existing code. The user decides when
 1. Write the rule into the target file.
 2. Do not commit. Reason: the user reviews and commits the change.
 3. If the target is `coding-principles`, `ui-principles` or `doc-principles`, tell the user to commit the change in the skills repository.
-   Then tell the user to run its `install.sh`.
-   If the skill folder is in `~/.claude/plugins/`, tell the user to push the change and update the plugin instead of `install.sh`.
+   Then tell the user to run its `scripts/install.sh`.
+   If the skill folder is in `~/.claude/plugins/`, tell the user to push the change and update the plugin instead of `scripts/install.sh`.
 
 ## Guidelines
 

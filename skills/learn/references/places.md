@@ -35,7 +35,7 @@ Example: "If a list is empty, tell why and offer the next action".
 The rule fits `doc-principles` if it is about documentation and true in each project.
 Example: "If a code change makes documentation wrong, update the documentation in the same commit".
 
-Find the source file. Do not change the installed copy. Reason: `install.sh` replaces the copy.
+Find the source file. Do not change the installed copy. Reason: `scripts/install.sh` replaces the copy.
 
 1. Read `.installed-by-skills-repo` in the installed skill folder, for example `~/.claude/skills/coding-principles/`.
    The file contains the path of the skills repository.
